@@ -1,0 +1,18 @@
+@page "{id:int}"
+@model ContactsApp.Pages.Contacts.DeleteModel
+@{
+    ViewData["Title"] = "Удаление контакта";
+}
+
+<h1>Удаление контакта</h1>
+<section class="form-card">
+    <p>Вы действительно хотите удалить контакт <strong>@Model.Contact.FullName</strong>?</p>
+    @if (!string.IsNullOrWhiteSpace(Model.Contact.Company))
+    {
+        <p class="muted">Компания: @Model.Contact.Company</p>
+    }
+    <form method="post" asp-route-id="@Model.Contact.Id" class="form-actions">
+        <button class="button button-danger" type="submit">Удалить</button>
+        <a class="button button-quiet" asp-page="/Index">Отмена</a>
+    </form>
+</section>

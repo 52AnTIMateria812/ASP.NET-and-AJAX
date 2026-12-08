@@ -1,0 +1,61 @@
+@page
+@model ContactsApp.Pages.IndexModel
+@{
+    ViewData["Title"] = "Список контактов";
+}
+
+<div class="page-heading">
+    <div>
+        <h1>Контакты</h1>
+        <p class="muted">Всего: @Model.Contacts.Count</p>
+    </div>
+    <a class="button" asp-page="/Contacts/Create">Добавить контакт</a>
+</div>
+
+<form method="get" class="search-form">
+    <label for="search">Поиск по имени или компании</label>
+    <div class="search-controls">
+        <input id="search" name="search" value="@Model.Search" type="search" />
+        <button class="button button-secondary" type="submit">Найти</button>
+        @if (!string.IsNullOrWhiteSpace(Model.Search))
+        {
+            <a class="button button-quiet" asp-page="/Index">Сбросить</a>
+        }
+    </div>
+</form>
+
+@if (Model.Contacts.Count == 0)
+{
+    <p class="empty-state">Контакты не найдены.</p>
+}
+else
+{
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Имя</th>
+                    <th>Email</th>
+                    <th>Телефон</th>
+                    <th>Компания</th>
+                    <th><span class="visually-hidden">Действия</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var contact in Model.Contacts)
+                {
+                    <tr>
+                        <td data-label="Имя">@contact.FullName</td>
+                        <td data-label="Email">@(string.IsNullOrWhiteSpace(contact.Email) ? "—" : contact.Email)</td>
+                        <td data-label="Телефон">@(string.IsNullOrWhiteSpace(contact.Phone) ? "—" : contact.Phone)</td>
+                        <td data-label="Компания">@(string.IsNullOrWhiteSpace(contact.Company) ? "—" : contact.Company)</td>
+                        <td class="actions">
+                            <a asp-page="/Contacts/Edit" asp-route-id="@contact.Id">Изменить</a>
+                            <a class="danger-link" asp-page="/Contacts/Delete" asp-route-id="@contact.Id">Удалить</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

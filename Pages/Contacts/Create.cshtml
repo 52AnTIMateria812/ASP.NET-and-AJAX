@@ -1,0 +1,34 @@
+@page
+@model ContactsApp.Pages.Contacts.CreateModel
+@{
+    ViewData["Title"] = "Новый контакт";
+}
+
+<h1>Новый контакт</h1>
+<form method="post" class="form-card">
+    <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+    <div class="form-field">
+        <label asp-for="Contact.FullName"></label>
+        <input asp-for="Contact.FullName" autocomplete="name" />
+        <span asp-validation-for="Contact.FullName" class="field-error"></span>
+    </div>
+    <div class="form-field">
+        <label asp-for="Contact.Email"></label>
+        <input asp-for="Contact.Email" type="email" autocomplete="email" />
+        <span asp-validation-for="Contact.Email" class="field-error"></span>
+    </div>
+    <div class="form-field">
+        <label asp-for="Contact.Phone"></label>
+        <input asp-for="Contact.Phone" type="tel" autocomplete="tel" />
+        <span asp-validation-for="Contact.Phone" class="field-error"></span>
+    </div>
+    <div class="form-field">
+        <label asp-for="Contact.Company"></label>
+        <input asp-for="Contact.Company" autocomplete="organization" />
+        <span asp-validation-for="Contact.Company" class="field-error"></span>
+    </div>
+    <div class="form-actions">
+        <button class="button" type="submit">Сохранить</button>
+        <a class="button button-quiet" asp-page="/Index">Отмена</a>
+    </div>
+</form>
