@@ -1,0 +1,42 @@
+@model HW5.Web.Models.CreateOrderViewModel
+
+@{
+    ViewData["Title"] = "Оформление заказа";
+}
+
+<div class="form-shell">
+    <a class="back-link" asp-controller="Home" asp-action="Index">← Вернуться в каталог</a>
+    <section class="card order-card mt-3">
+        <div class="card-body p-4 p-md-5">
+            <p class="eyebrow mb-2">Новый заказ</p>
+            <h1 class="h2 fw-bold">Оформление заказа</h1>
+            <p class="text-secondary">Укажите почту для заказа и выберите товар.</p>
+
+            <form asp-action="Create" method="post">
+                <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+                <div class="mb-3">
+                    <label asp-for="CustomerEmail" class="form-label"></label>
+                    <input asp-for="CustomerEmail" class="form-control" autocomplete="email" placeholder="name@example.com" />
+                    <span asp-validation-for="CustomerEmail" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="ProductId" class="form-label"></label>
+                    <select asp-for="ProductId" asp-items="Model.Products" class="form-select">
+                        <option value="">Выберите товар</option>
+                    </select>
+                    <span asp-validation-for="ProductId" class="text-danger"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Quantity" class="form-label"></label>
+                    <input asp-for="Quantity" class="form-control" />
+                    <span asp-validation-for="Quantity" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg">Подтвердить заказ</button>
+            </form>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

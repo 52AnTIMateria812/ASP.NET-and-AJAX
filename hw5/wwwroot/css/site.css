@@ -1,0 +1,130 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin-bottom: 60px;
+  background: #f5f7fb;
+}
+
+.hero {
+  padding: 2rem;
+  border: 1px solid #e3e9f2;
+  border-radius: 1rem;
+  background: linear-gradient(120deg, #ffffff, #edf4ff);
+}
+
+.eyebrow {
+  color: #2864c7;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.product-card,
+.order-card {
+  border: 1px solid #e5eaf1;
+  border-radius: .9rem;
+  box-shadow: 0 8px 24px #2036560b;
+}
+
+.product-card .card-body {
+  padding: 1.4rem;
+}
+
+.api-hint {
+  padding: 1.35rem;
+  border: 1px solid #e3e9f2;
+  border-radius: .8rem;
+  background: white;
+}
+
+.form-shell {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.back-link {
+  color: #2864c7;
+  text-decoration: none;
+}
+
+.validation-summary:not(:empty) {
+  margin-bottom: 1rem;
+  padding: .8rem 1rem;
+  border-radius: .5rem;
+  color: #842029;
+  background: #f8d7da;
+}
+
+.validation-summary ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.success-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  color: #15583b;
+  background: #e8f6ee;
+}
+
+.success-banner p {
+  color: #39755a;
+}
+
+.success-mark {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: #36885f;
+  font-size: 1.5rem;
+}
+
+.order-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: .75rem;
+}
+
+.order-meta > div {
+  display: grid;
+  gap: .2rem;
+  padding: .85rem;
+  border-radius: .6rem;
+  background: #f4f6fa;
+}
+
+.order-meta span {
+  color: #667085;
+  font-size: .78rem;
+}
+
+@media (max-width: 576px) {
+  .hero {
+    padding: 1.3rem;
+  }
+}
