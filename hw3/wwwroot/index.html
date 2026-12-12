@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Форма заявки</title>
+    <style>
+        :root {
+            font-family: Arial, sans-serif;
+            color: #202b3c;
+            background: #f2f5fa;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+        }
+
+        header {
+            padding: 18px 24px;
+            color: white;
+            background: #244e86;
+        }
+
+        .header-content {
+            display: flex;
+            max-width: 1120px;
+            margin: 0 auto;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .host-status {
+            color: #dce8f8;
+            font-size: 13px;
+        }
+
+        main {
+            width: min(100% - 32px, 1120px);
+            margin: 34px auto;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+            align-items: start;
+            gap: 22px;
+        }
+
+        .card {
+            overflow: hidden;
+            border: 1px solid #e1e7ef;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 8px 26px #2036560c;
+        }
+
+        .card-content {
+            padding: 27px;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin-top: 0;
+        }
+
+        h1 {
+            margin-bottom: 8px;
+            font-size: 27px;
+        }
+
+        h2 {
+            margin-bottom: 8px;
+            font-size: 20px;
+        }
+
+        .intro {
+            margin-bottom: 22px;
+            color: #667085;
+            line-height: 1.5;
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .field-wide {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px 11px;
+            border: 1px solid #cfd7e3;
+            border-radius: 6px;
+            color: inherit;
+            background: white;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 76px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #3d70b4;
+            outline: 3px solid #3d70b426;
+        }
+
+        button {
+            padding: 11px 17px;
+            border: 0;
+            border-radius: 6px;
+            color: white;
+            background: #2864c7;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1c4fa8;
+        }
+
+        button:disabled {
+            cursor: wait;
+            opacity: 0.7;
+        }
+
+        .form-actions {
+            margin-top: 20px;
+        }
+
+        .error {
+            margin: 16px 0 0;
+            padding: 11px 12px;
+            border: 1px solid #efb7bd;
+            border-radius: 6px;
+            color: #842029;
+            background: #f8d7da;
+        }
+
+        .lifecycle-card {
+            padding: 24px;
+        }
+
+        .lifecycle-card h2 {
+            margin-bottom: 6px;
+        }
+
+        .muted {
+            color: #667085;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+
+        .host-events,
+        .request-events {
+            display: grid;
+            gap: 10px;
+        }
+
+        .host-event,
+        .request-event {
+            padding: 11px 12px;
+            border-radius: 7px;
+            background: #f3f6fa;
+        }
+
+        .host-event strong,
+        .request-event strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .host-event span,
+        .request-event span {
+            color: #667085;
+            font-size: 12px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .section-divider {
+            height: 1px;
+            margin: 20px 0;
+            border: 0;
+            background: #e7ebf1;
+        }
+
+        .pipeline-note {
+            margin: 16px 0 0;
+            padding: 11px 12px;
+            border-left: 3px solid #4f80c3;
+            color: #536176;
+            background: #f1f5fb;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .success-heading {
+            margin-bottom: 8px;
+            padding: 18px 22px;
+            color: #15583b;
+            background: #e8f6ee;
+        }
+
+        .success-content {
+            padding: 22px;
+        }
+
+        .profile-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .profile-item {
+            padding: 11px 12px;
+            border-radius: 7px;
+            background: #f3f6fa;
+        }
+
+        .profile-item span {
+            display: block;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-label {
+            margin-bottom: 4px;
+            color: #667085;
+            font-size: 12px;
+        }
+
+        .profile-value {
+            font-size: 14px;
+            font-weight: 600;
+            white-space: pre-wrap;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 820px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 540px) {
+            main {
+                margin-top: 20px;
+            }
+
+            .card-content,
+            .lifecycle-card {
+                padding: 21px;
+            }
+
+            .fields,
+            .profile-list {
+                grid-template-columns: 1fr;
+            }
+
+            .field-wide {
+                grid-column: auto;
+            }
+
+            .host-status {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <p class="brand">Форма заявки</p>
+            <span class="host-status" id="host-status">Проверка состояния приложения…</span>
+        </div>
+    </header>
+    <main>
+        <div class="layout">
+            <section class="card" id="form-card">
+                <div class="card-content">
+                    <h1>Оставить заявку</h1>
+                    <p class="intro">Заполните форму. После отправки появится подтверждение и ваша анкета.</p>
+                    <form id="application-form">
+                        <div class="fields">
+                            <div class="field field-wide">
+                                <label for="name">Имя и фамилия</label>
+                                <input id="name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+                            </div>
+                            <div class="field">
+                                <label for="age">Возраст</label>
+                                <input id="age" name="age" type="number" min="14" max="120" step="1" required>
+                            </div>
+                            <div class="field">
+                                <label for="city">Город</label>
+                                <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="60" required>
+                            </div>
+                            <div class="field">
+                                <label for="email">Электронная почта</label>
+                                <input id="email" name="email" type="email" autocomplete="email" maxlength="100" required>
+                            </div>
+                            <div class="field">
+                                <label for="phone">Телефон</label>
+                                <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30">
+                            </div>
+                            <div class="field field-wide">
+                                <label for="purpose">Цель обращения</label>
+                                <select id="purpose" name="purpose" required>
+                                    <option value="">Выберите цель</option>
+                                    <option>Задать вопрос</option>
+                                    <option>Записаться на консультацию</option>
+                                    <option>Стать участником</option>
+                                </select>
+                            </div>
+                            <div class="field field-wide">
+                                <label for="about">Комментарий</label>
+                                <textarea id="about" name="about" maxlength="400"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button id="submit-button" type="submit">Отправить заявку</button>
+                        </div>
+                        <p class="error" id="error-message" role="alert" hidden></p>
+                    </form>
+                </div>
+            </section>
+
+            <section class="card" id="success-card" hidden>
+                <h2 class="success-heading">Заявка успешно обработана</h2>
+                <div class="success-content">
+                    <p class="muted" id="success-message"></p>
+                    <h2>Анкета</h2>
+                    <div class="profile-list">
+                        <div class="profile-item"><span class="profile-label">Имя</span><span class="profile-value" id="result-name"></span></div>
+                        <div class="profile-item"><span class="profile-label">Возраст</span><span class="profile-value" id="result-age"></span></div>
+                        <div class="profile-item"><span class="profile-label">Город</span><span class="profile-value" id="result-city"></span></div>
+                        <div class="profile-item"><span class="profile-label">Почта</span><span class="profile-value" id="result-email"></span></div>
+                        <div class="profile-item"><span class="profile-label">Телефон</span><span class="profile-value" id="result-phone"></span></div>
+                        <div class="profile-item"><span class="profile-label">Цель</span><span class="profile-value" id="result-purpose"></span></div>
+                        <div class="profile-item"><span class="profile-label">Комментарий</span><span class="profile-value" id="result-about"></span></div>
+                    </div>
+                    <button id="back-button" type="button">Новая заявка</button>
+                </div>
+            </section>
+
+            <aside class="card lifecycle-card" aria-labelledby="lifecycle-title">
+                <h2 id="lifecycle-title">Жизненный цикл приложения</h2>
+                <p class="muted">События хоста и прохождение запроса через middleware.</p>
+                <div class="host-events">
+                    <div class="host-event">
+                        <strong>ApplicationStarted</strong>
+                        <span id="host-started">Загрузка состояния…</span>
+                    </div>
+                    <div class="host-event">
+                        <strong>ApplicationStopping → ApplicationStopped</strong>
+                        <span>Происходит при остановке приложения (Ctrl+C); оба события пишутся в консоль.</span>
+                    </div>
+                </div>
+                <hr class="section-divider">
+                <h2>Последний запрос</h2>
+                <div class="request-events" id="request-events" aria-live="polite">
+                    <div class="request-event">
+                        <strong>Ожидание отправки формы</strong>
+                        <span>После отправки здесь появятся этапы обработки запроса.</span>
+                    </div>
+                </div>
+                <p class="pipeline-note">Порядок: браузер → middleware до next() → endpoint формы → middleware после next() → ответ браузеру.</p>
+            </aside>
+        </div>
+    </main>
+    <script>
+        const form = document.getElementById("application-form");
+        const errorMessage = document.getElementById("error-message");
+
+        function showRequestEvents(requestId, status, succeeded) {
+            const events = [
+                ["1. Middleware: входящий запрос", `POST /api/applications · ID ${requestId}`],
+                ["2. Endpoint: проверка формы", succeeded ? "Данные проверены, анкета сформирована." : "Проверка не пройдена, возвращены ошибки."],
+                ["3. Middleware: завершение запроса", `Ответ HTTP ${status}; запрос прошёл через next().`],
+                ["4. Браузер: получение ответа", succeeded ? "Получен ответ с анкетой." : "Получен ответ с описанием ошибок."]
+            ];
+            const container = document.getElementById("request-events");
+            container.replaceChildren(...events.map(([title, detail]) => {
+                const item = document.createElement("div");
+                item.className = "request-event";
+                const heading = document.createElement("strong");
+                heading.textContent = title;
+                const description = document.createElement("span");
+                description.textContent = detail;
+                item.append(heading, description);
+                return item;
+            }));
+        }
+
+        function formatAge(age) {
+            const lastTwoDigits = age % 100;
+            const lastDigit = age % 10;
+
+            if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
+                return `${age} лет`;
+            }
+
+            if (lastDigit === 1) {
+                return `${age} год`;
+            }
+
+            if (lastDigit >= 2 && lastDigit <= 4) {
+                return `${age} года`;
+            }
+
+            return `${age} лет`;
+        }
+
+        async function loadHostLifecycle() {
+            const response = await fetch("/api/lifecycle");
+            if (!response.ok) {
+                throw new Error("Не удалось получить состояние приложения.");
+            }
+
+            const lifecycle = await response.json();
+            const startedAt = new Date(lifecycle.startedAt).toLocaleString("ru-RU");
+            document.getElementById("host-status").textContent = `Сервер запущен · ${startedAt}`;
+            document.getElementById("host-started").textContent = `Сервер принимает запросы с ${startedAt}.`;
+        }
+
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            errorMessage.hidden = true;
+            const submitButton = document.getElementById("submit-button");
+            submitButton.disabled = true;
+
+            const formData = new FormData(form);
+            const submission = Object.fromEntries(formData.entries());
+            submission.age = Number(submission.age);
+
+            try {
+                const response = await fetch("/api/applications", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(submission)
+                });
+                const requestId = response.headers.get("X-Request-Id") || "не указан";
+                const result = await response.json();
+                const succeeded = response.ok;
+
+                showRequestEvents(requestId, response.status, succeeded);
+
+                if (!succeeded) {
+                    errorMessage.textContent = Object.values(result.errors || {})
+                        .flat()
+                        .join(" ");
+                    errorMessage.hidden = false;
+                    return;
+                }
+
+                document.getElementById("success-message").textContent =
+                    `${result.message} Номер запроса: ${result.requestId}.`;
+                document.getElementById("result-name").textContent = result.profile.name;
+                document.getElementById("result-age").textContent = formatAge(result.profile.age);
+                document.getElementById("result-city").textContent = result.profile.city;
+                document.getElementById("result-email").textContent = result.profile.email;
+                document.getElementById("result-phone").textContent = result.profile.phone || "Не указан";
+                document.getElementById("result-purpose").textContent = result.profile.purpose;
+                document.getElementById("result-about").textContent = result.profile.about || "Не указан";
+                document.getElementById("form-card").hidden = true;
+                document.getElementById("success-card").hidden = false;
+            } catch {
+                errorMessage.textContent = "Не удалось связаться с сервером. Проверьте, что приложение запущено.";
+                errorMessage.hidden = false;
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+
+        document.getElementById("back-button").addEventListener("click", () => {
+            document.getElementById("success-card").hidden = true;
+            document.getElementById("form-card").hidden = false;
+            form.reset();
+            document.getElementById("name").focus();
+        });
+
+        loadHostLifecycle().catch(() => {
+            document.getElementById("host-status").textContent = "Не удалось связаться с сервером";
+            document.getElementById("host-started").textContent = "Состояние приложения недоступно.";
+        });
+    </script>
+</body>
+</html>

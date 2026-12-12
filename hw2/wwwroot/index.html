@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Заявка участника</title>
+    <style>
+        :root {
+            font-family: Arial, sans-serif;
+            color: #202b3c;
+            background: #f3f6fb;
+            font-synthesis: none;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-width: 320px;
+            margin: 0;
+        }
+
+        header {
+            padding: 18px 24px;
+            color: white;
+            background: #2456a6;
+        }
+
+        .header-content {
+            display: flex;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        .header-note {
+            margin: 0;
+            color: #dce8ff;
+            font-size: 14px;
+        }
+
+        main {
+            width: min(100% - 32px, 760px);
+            margin: 42px auto;
+        }
+
+        .card {
+            overflow: hidden;
+            border: 1px solid #e4e9f1;
+            border-radius: 14px;
+            background: white;
+            box-shadow: 0 12px 32px #1c31520d;
+        }
+
+        .card-content {
+            padding: 32px;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: #2456a6;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            font-size: 30px;
+        }
+
+        .intro {
+            margin: 0 0 26px;
+            color: #667085;
+            line-height: 1.5;
+        }
+
+        .fields {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px 16px;
+        }
+
+        .field {
+            min-width: 0;
+        }
+
+        .field-wide {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #d5dce7;
+            border-radius: 7px;
+            color: inherit;
+            background: white;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 92px;
+            resize: vertical;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #3b72c7;
+            outline: 3px solid #3b72c726;
+        }
+
+        .hint {
+            margin: 6px 0 0;
+            color: #7a8494;
+            font-size: 12px;
+        }
+
+        .form-footer {
+            display: flex;
+            margin-top: 24px;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .privacy-note {
+            margin: 0;
+            color: #7a8494;
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        button {
+            flex: 0 0 auto;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 7px;
+            color: white;
+            background: #2864dc;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4fb8;
+        }
+
+        button:focus-visible {
+            outline: 3px solid #2864dc55;
+            outline-offset: 2px;
+        }
+
+        .success-banner {
+            padding: 20px 24px;
+            color: #15583b;
+            background: #e8f6ee;
+        }
+
+        .success-banner h2 {
+            margin: 0 0 6px;
+            font-size: 24px;
+        }
+
+        .success-banner p {
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .profile {
+            padding: 24px;
+        }
+
+        .profile h3 {
+            margin: 0 0 18px;
+            font-size: 20px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .profile-item {
+            padding: 13px 14px;
+            border-radius: 8px;
+            background: #f5f7fb;
+        }
+
+        .profile-label {
+            display: block;
+            margin-bottom: 5px;
+            color: #667085;
+            font-size: 12px;
+        }
+
+        .profile-value {
+            overflow-wrap: anywhere;
+            font-weight: 600;
+            line-height: 1.45;
+            white-space: pre-wrap;
+        }
+
+        .profile-about {
+            grid-column: 1 / -1;
+        }
+
+        .back-button {
+            margin-top: 22px;
+            color: #2456a6;
+            background: #e9f0fc;
+        }
+
+        .back-button:hover {
+            background: #dce8fb;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 560px) {
+            main {
+                margin-top: 24px;
+            }
+
+            .card-content {
+                padding: 24px 20px;
+            }
+
+            .fields,
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field-wide,
+            .profile-about {
+                grid-column: auto;
+            }
+
+            .form-footer {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .form-footer button {
+                width: 100%;
+            }
+
+            .header-note {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <p class="brand">Анкета участника</p>
+            <p class="header-note">Заполните заявку — это займёт пару минут</p>
+        </div>
+    </header>
+    <main>
+        <section class="card" id="application-view">
+            <div class="card-content">
+                <p class="eyebrow">Заявка · Шаг 1 из 1</p>
+                <h2>Расскажите о себе</h2>
+                <p class="intro">Заполните форму, чтобы отправить заявку. После этого вы увидите подтверждение и свою анкету.</p>
+                <form id="application-form">
+                    <div class="fields">
+                        <div class="field field-wide">
+                            <label for="full-name">Имя и фамилия *</label>
+                            <input id="full-name" name="fullName" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Например, Анна Иванова" required>
+                        </div>
+                        <div class="field">
+                            <label for="age">Возраст *</label>
+                            <input id="age" name="age" type="number" inputmode="numeric" min="14" max="120" step="1" placeholder="Например, 20" required>
+                        </div>
+                        <div class="field">
+                            <label for="city">Город *</label>
+                            <input id="city" name="city" type="text" autocomplete="address-level2" maxlength="60" placeholder="Ваш город" required>
+                        </div>
+                        <div class="field">
+                            <label for="email">Электронная почта *</label>
+                            <input id="email" name="email" type="email" autocomplete="email" maxlength="100" placeholder="name@example.com" required>
+                        </div>
+                        <div class="field">
+                            <label for="phone">Телефон</label>
+                            <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+7 900 000-00-00">
+                        </div>
+                        <div class="field field-wide">
+                            <label for="purpose">Цель обращения *</label>
+                            <select id="purpose" name="purpose" required>
+                                <option value="">Выберите вариант</option>
+                                <option>Узнать подробности</option>
+                                <option>Записаться на консультацию</option>
+                                <option>Стать участником</option>
+                                <option>Задать вопрос</option>
+                            </select>
+                        </div>
+                        <div class="field field-wide">
+                            <label for="about">Немного о себе</label>
+                            <textarea id="about" name="about" maxlength="500" placeholder="Расскажите о своих интересах или ожиданиях"></textarea>
+                            <p class="hint">Поле необязательное</p>
+                        </div>
+                    </div>
+                    <div class="form-footer">
+                        <p class="privacy-note">Нажимая «Отправить заявку», вы увидите анкету с введёнными данными.</p>
+                        <button type="submit">Отправить заявку</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section class="card" id="success-view" aria-live="polite" hidden>
+            <div class="success-banner">
+                <h2>Заявка успешно заполнена!</h2>
+                <p>Спасибо! Ниже отображается ваша анкета.</p>
+            </div>
+            <div class="profile">
+                <h3>Анкета человека</h3>
+                <div class="profile-grid">
+                    <div class="profile-item">
+                        <span class="profile-label">Имя и фамилия</span>
+                        <span class="profile-value" id="profile-name"></span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Возраст</span>
+                        <span class="profile-value" id="profile-age"></span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Город</span>
+                        <span class="profile-value" id="profile-city"></span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Электронная почта</span>
+                        <span class="profile-value" id="profile-email"></span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Телефон</span>
+                        <span class="profile-value" id="profile-phone"></span>
+                    </div>
+                    <div class="profile-item">
+                        <span class="profile-label">Цель обращения</span>
+                        <span class="profile-value" id="profile-purpose"></span>
+                    </div>
+                    <div class="profile-item profile-about">
+                        <span class="profile-label">О себе</span>
+                        <span class="profile-value" id="profile-about"></span>
+                    </div>
+                </div>
+                <button class="back-button" id="back-button" type="button">Заполнить ещё одну заявку</button>
+            </div>
+        </section>
+    </main>
+    <script>
+        const form = document.getElementById("application-form");
+        const applicationView = document.getElementById("application-view");
+        const successView = document.getElementById("success-view");
+
+        function formatAge(age) {
+            const lastTwoDigits = age % 100;
+            const lastDigit = age % 10;
+
+            if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
+                return `${age} лет`;
+            }
+
+            if (lastDigit === 1) {
+                return `${age} год`;
+            }
+
+            if (lastDigit >= 2 && lastDigit <= 4) {
+                return `${age} года`;
+            }
+
+            return `${age} лет`;
+        }
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const values = new FormData(form);
+            const profile = {
+                "profile-name": values.get("fullName").trim(),
+                "profile-age": formatAge(Number(values.get("age"))),
+                "profile-city": values.get("city").trim(),
+                "profile-email": values.get("email").trim(),
+                "profile-phone": values.get("phone").trim() || "Не указан",
+                "profile-purpose": values.get("purpose"),
+                "profile-about": values.get("about").trim() || "Не указано"
+            };
+
+            Object.entries(profile).forEach(([id, value]) => {
+                document.getElementById(id).textContent = value;
+            });
+
+            applicationView.hidden = true;
+            successView.hidden = false;
+            document.getElementById("back-button").focus();
+        });
+
+        document.getElementById("back-button").addEventListener("click", () => {
+            successView.hidden = true;
+            applicationView.hidden = false;
+            form.reset();
+            document.getElementById("full-name").focus();
+        });
+    </script>
+</body>
+</html>

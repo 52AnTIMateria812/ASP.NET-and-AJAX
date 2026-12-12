@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Расчёт возраста</title>
+    <style>
+        :root {
+            font-family: Arial, sans-serif;
+            color: #233044;
+            background: #f2f6fc;
+        }
+
+        body {
+            margin: 0;
+        }
+
+        header {
+            padding: 22px max(24px, calc((100% - 960px) / 2));
+            color: white;
+            background: #2864dc;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        main {
+            max-width: 700px;
+            margin: 48px auto;
+            padding: 0 24px;
+        }
+
+        .card {
+            overflow: hidden;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 8px 24px #23304412;
+        }
+
+        .form-content {
+            padding: 32px;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            margin: 0 0 24px;
+            color: #667085;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #d0d5dd;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        input:focus {
+            border-color: #2864dc;
+            outline: 3px solid #2864dc30;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: 0;
+            border-radius: 8px;
+            color: white;
+            background: #2864dc;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4fb8;
+        }
+
+        .error {
+            margin: 0 0 18px;
+            padding: 12px;
+            border: 1px solid #f3b4ba;
+            border-radius: 6px;
+            color: #842029;
+            background: #f8d7da;
+        }
+
+        .result-heading {
+            margin: 0;
+            padding: 14px 20px;
+            color: white;
+            background: #398357;
+            font-size: 22px;
+        }
+
+        .result-content {
+            padding: 20px;
+        }
+
+        .result-content p {
+            margin: 0 0 16px;
+        }
+
+        .status {
+            padding: 16px;
+            border: 1px solid #b6e4f0;
+            border-radius: 6px;
+            color: #315d6c;
+            background: #d7f1f8;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+
+
+        @media (max-width: 520px) {
+            main {
+                margin-top: 28px;
+            }
+
+            .form-content {
+                padding: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Мой первый сайт</h1>
+    </header>
+    <main>
+        <section class="card" id="form-card">
+            <div class="form-content">
+                <h2>Расчёт возраста</h2>
+                <p class="subtitle">Введите данные, чтобы получить результат.</p>
+                <form id="age-form" novalidate>
+                    <div class="field">
+                        <label for="name">Ваше имя</label>
+                        <input id="name" name="name" type="text" autocomplete="name" maxlength="60">
+                    </div>
+                    <div class="field">
+                        <label for="age">Ваш возраст</label>
+                        <input id="age" name="age" type="number" inputmode="numeric" min="0" max="120" step="1">
+                    </div>
+                    <p class="error" id="error-message" role="alert" hidden></p>
+                    <button type="submit">Рассчитать</button>
+                </form>
+            </div>
+        </section>
+
+        <section class="card" id="result-card" aria-live="polite" hidden>
+            <h2 class="result-heading">Результат расчёта</h2>
+            <div class="result-content">
+                <p><strong>Имя:</strong> <span id="result-name"></span></p>
+                <p><strong>Возраст:</strong> <span id="result-age"></span></p>
+                <p class="status" id="result-status"></p>
+                <button type="button" id="back-button">Вернуться назад</button>
+            </div>
+        </section>
+
+    </main>
+    <script>
+        const form = document.getElementById("age-form");
+        const formCard = document.getElementById("form-card");
+        const resultCard = document.getElementById("result-card");
+        const errorMessage = document.getElementById("error-message");
+
+        function ageInWords(age) {
+            const lastTwoDigits = age % 100;
+            const lastDigit = age % 10;
+
+            if (lastTwoDigits >= 11 && lastTwoDigits <= 14) {
+                return `${age} лет`;
+            }
+
+            if (lastDigit === 1) {
+                return `${age} год`;
+            }
+
+            if (lastDigit >= 2 && lastDigit <= 4) {
+                return `${age} года`;
+            }
+
+            return `${age} лет`;
+        }
+
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const ageValue = document.getElementById("age").value.trim();
+            const age = Number(ageValue);
+
+            if (!name) {
+                errorMessage.textContent = "Пожалуйста, введите ваше имя.";
+                errorMessage.hidden = false;
+                document.getElementById("name").focus();
+                return;
+            }
+
+            if (!ageValue || !Number.isInteger(age) || age < 0 || age > 120) {
+                errorMessage.textContent = "Введите целый возраст от 0 до 120 лет.";
+                errorMessage.hidden = false;
+                document.getElementById("age").focus();
+                return;
+            }
+
+            errorMessage.hidden = true;
+            document.getElementById("result-name").textContent = name;
+            document.getElementById("result-age").textContent = ageInWords(age);
+            document.getElementById("result-status").textContent = age >= 18
+                ? "Вы достигли совершеннолетия."
+                : `До совершеннолетия осталось ${ageInWords(18 - age)}.`;
+            formCard.hidden = true;
+            resultCard.hidden = false;
+            document.getElementById("back-button").focus();
+        });
+
+        document.getElementById("back-button").addEventListener("click", () => {
+            resultCard.hidden = true;
+            formCard.hidden = false;
+            document.getElementById("name").focus();
+        });
+    </script>
+</body>
+</html>
