@@ -1,0 +1,87 @@
+﻿@model SecureFilesMvc.Web.Models.ViewModels.ThreatModelViewModel
+@{
+    ViewData["Title"] = "Модель угроз";
+}
+
+<div class="page-heading">
+    <p class="eyebrow">STRIDE</p>
+    <h1>Модель угроз и security backlog</h1>
+    <p class="text-muted">Основные границы доверия, риски загрузки файлов и принятые меры.</p>
+</div>
+
+<section class="panel mb-4">
+    <h2>Границы доверия</h2>
+    <div class="feature-grid">
+        @foreach (var boundary in Model.TrustBoundaries)
+        {
+            <article class="feature-card">
+                <span class="badge text-bg-primary">@boundary.Id</span>
+                <h3 class="mt-2">@boundary.Name</h3>
+                <p>@boundary.CrossingData</p>
+                <ul>
+                    @foreach (var control in boundary.Controls)
+                    {
+                        <li>@control</li>
+                    }
+                </ul>
+            </article>
+        }
+    </div>
+</section>
+
+<section class="panel mb-4">
+    <h2>Угрозы STRIDE</h2>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>ID / категория</th>
+                    <th>Сценарий</th>
+                    <th>Риск</th>
+                    <th>Контрмеры</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var threat in Model.Threats)
+                {
+                    <tr>
+                        <td><strong>@threat.Id</strong><small class="d-block text-muted">@threat.Category</small></td>
+                        <td><strong>@threat.Title</strong><small class="d-block">@threat.Description</small></td>
+                        <td>@threat.RiskScore.ToString("0.0") / 10</td>
+                        <td>
+                            <ul class="mb-0">
+                                @foreach (var mitigation in threat.Mitigations)
+                                {
+                                    <li>@mitigation</li>
+                                }
+                            </ul>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Security backlog</h2>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead>
+                <tr><th>ID</th><th>Задача</th><th>Приоритет</th><th>Статус</th><th>Мера</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Backlog)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>@item.Title</td>
+                        <td>@item.Priority</td>
+                        <td>@item.Status</td>
+                        <td>@item.MitigationSummary</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

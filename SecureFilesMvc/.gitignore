@@ -1,0 +1,6 @@
+**/bin/
+**/obj/
+**/App_Data/uploads/*
+!**/App_Data/uploads/.gitkeep
+*.user
+*.suo

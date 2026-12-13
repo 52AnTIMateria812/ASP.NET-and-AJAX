@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Защищённые файлы";
+}
+
+<section class="hero">
+    <p class="eyebrow">ASP.NET Core MVC</p>
+    <h1>Загрузка и скачивание файлов</h1>
+    <p class="lead">
+        Демонстрация безопасной обработки пользовательских файлов: проверка размера
+        и формата, закрытое хранилище и скачивание через контроллер.
+    </p>
+    <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" asp-controller="Files" asp-action="Index">Открыть хранилище</a>
+        <a class="btn btn-outline-secondary btn-lg" asp-controller="Threats" asp-action="Index">Посмотреть модель угроз</a>
+    </div>
+</section>
+
+<section class="feature-grid" aria-label="Защитные меры">
+    <article class="feature-card">
+        <h2>Проверка</h2>
+        <p>Ограничение размера, белый список расширений и сверка сигнатур содержимого.</p>
+    </article>
+    <article class="feature-card">
+        <h2>Хранение</h2>
+        <p>Серверное имя на основе GUID; пользовательские файлы находятся вне <code>wwwroot</code>.</p>
+    </article>
+    <article class="feature-card">
+        <h2>Доступ</h2>
+        <p>Для REST API настроены API-ключ и отдельные политики чтения и записи.</p>
+    </article>
+</section>

@@ -1,0 +1,82 @@
+﻿@model SecureFilesMvc.Web.Models.Files.FilePageViewModel
+@{
+    ViewData["Title"] = "Файловое хранилище";
+}
+
+<div class="page-heading">
+    <p class="eyebrow">Хранилище</p>
+    <h1>Файлы</h1>
+    <p class="text-muted">Загрузите PDF, PNG, JPG или TXT размером до 10 МБ.</p>
+</div>
+
+@if (TempData["StatusMessage"] is string statusMessage)
+{
+    <div class="alert alert-success" role="status">@statusMessage</div>
+}
+
+<section class="panel mb-4">
+    <h2>Загрузить файл</h2>
+    <form asp-action="Upload" method="post" enctype="multipart/form-data">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Upload.File" class="form-label">Файл</label>
+            <input asp-for="Upload.File" class="form-control" accept=".pdf,.png,.jpg,.jpeg,.txt" />
+            <span asp-validation-for="Upload.File" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Upload.Description" class="form-label">Описание (необязательно)</label>
+            <input asp-for="Upload.Description" class="form-control" maxlength="500" />
+            <span asp-validation-for="Upload.Description" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Загрузить</button>
+    </form>
+</section>
+
+<section class="panel">
+    <div class="section-heading">
+        <h2>Загруженные файлы</h2>
+        <span class="badge text-bg-secondary">@Model.Files.Count</span>
+    </div>
+    @if (Model.Files.Count == 0)
+    {
+        <p class="text-muted mb-0">Пока нет загруженных файлов.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Имя</th>
+                        <th>Описание</th>
+                        <th>Размер</th>
+                        <th>Загружен</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var file in Model.Files)
+                    {
+                        <tr>
+                            <td>
+                                <span class="file-name">@file.Name</span>
+                                <small class="d-block text-muted">@file.ContentType</small>
+                            </td>
+                            <td>@(file.Description ?? "—")</td>
+                            <td>@($"{file.Size / 1024.0:N0} КБ")</td>
+                            <td>@file.UploadedAt.ToLocalTime().ToString("g")</td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-primary"
+                                   asp-action="Download" asp-route-id="@file.Id">Скачать</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

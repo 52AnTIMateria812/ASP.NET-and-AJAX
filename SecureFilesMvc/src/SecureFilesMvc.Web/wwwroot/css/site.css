@@ -1,0 +1,119 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+  background: #f5f7fb;
+  color: #172033;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hero {
+  padding: clamp(2rem, 6vw, 4.5rem);
+  margin: 2rem 0;
+  border-radius: 1.5rem;
+  color: #fff;
+  background: linear-gradient(125deg, #12355b, #286d8f);
+}
+
+.hero h1 {
+  max-width: 760px;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 750;
+}
+
+.hero .lead {
+  max-width: 720px;
+  margin: 1.25rem 0;
+  color: #e0edf5;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  margin-bottom: 0.5rem;
+  color: #66b9c9;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.feature-card,
+.panel {
+  padding: 1.25rem;
+  border: 1px solid #e3e8ef;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.5rem rgb(28 49 75 / 5%);
+}
+
+.feature-card h2,
+.feature-card h3,
+.panel h2 {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.feature-card p:last-child {
+  margin-bottom: 0;
+}
+
+.page-heading {
+  margin: 2rem 0 1.5rem;
+}
+
+.page-heading h1 {
+  font-weight: 750;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading h2 {
+  margin: 0;
+}
+
+.file-name {
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
+.footer {
+  padding: 1rem 0;
+  background: #fff;
+}
